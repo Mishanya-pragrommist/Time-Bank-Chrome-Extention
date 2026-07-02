@@ -1,9 +1,9 @@
 //Represents time in "hh:mm:ss" format
 export class Time {
     constructor(hours, minutes, seconds) { 
-        this.hours = (hours !== undefined ? hours : 0);
-        this.minutes = (minutes !== undefined ? minutes : 0);
-        this.seconds = (seconds !== undefined ? seconds : 0);
+        this.seconds = seconds || 0;
+        this.minutes = minutes || 0;
+        this.hours = hours || 0;
     }
     
     // Set seconds, minutes and hours separately
@@ -55,8 +55,8 @@ export class Time {
         this.add(time.seconds, time.minutes, time.hours);
     }
     
-    // Substract time. If not enough time, a RangeError is thrown
-    substract(seconds, minutes, hours) {
+    // Subtract time. If not enough time, a RangeError is thrown
+    subtract(seconds, minutes, hours) {
         // If not enough time, throw an error
         if (this.toSeconds() < 
             (seconds + minutes * 60 + hours * 3600)) {
@@ -84,7 +84,7 @@ export class Time {
     
     // Substract time using Time object
     substractTime(time) {
-        this.substract(time.seconds, time.minutes, time.hours);
+        this.subtract(time.seconds, time.minutes, time.hours);
     }
      
     // Round time to minutes in smaller side
@@ -193,26 +193,31 @@ export class Timer {
         this.time.reset();
         this.state = Timer.IDLE();
     }
-    
-    // Start timer in separate thread. Will be implemented in future
+
+
+    // Start timer in separate thread.
+    // TODO: implement this method
     start() {
         this.state = Timer.RUNNING();
         console.log("Timer started working. state: ", this.state);
     }
     
-    // Pause timer. Will be implemented in future
+    // Pause timer
+    // TODO: implement it
     pause() {
         this.state = Timer.PAUSED();
         console.log("Timer paused. isRunning: ", this.state);
     }
     
-    // Continue timer after pause(). Will be implemented in future
+    // Continue timer after pause().
+    // TODO: implement it
     resume() {
         this.state = Timer.RUNNING();
         console.log("Timer is resumed");
     }
     
-    // Stop timer if it was running. Will be implemented in future
+    // Stop timer if it was running.
+    // TODO: implement it
     stop() {
         this.state = Timer.IDLE();
         console.log("Timer stopped. Rest: ", this.time.toString(), "; state: ", this.state);

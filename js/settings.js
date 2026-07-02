@@ -6,18 +6,15 @@ import * as Classes from "./classes.js";
 
 // -- Buttons --
 const updateLimitBtn = document.querySelector("[update-limit-btn]");
-const updateBonusBtn = document.querySelector("[js-bonus-update]");
 
 // -- Fields -- 
 const limitField = document.querySelector("[js-limit]");
-const bonusField = document.querySelector("[js-bonus-limit]");
 
 /* ============================================================================
    INITIALIZATION
    ============================================================================ */
 
 limitField.disabled = "true";
-bonusField.disabled = "true";
 
 /* ============================================================================
    EVENTLISTENERS for buttons

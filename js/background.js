@@ -9,7 +9,6 @@ import * as Classes from "./classes.js";
    =================================================================== */
 
 const maintime = new Classes.Time(2, 20, 0);
-const bonustime = new Classes.Time(1, 0, 0);
 const timer = new Classes.Timer(0, 0, 0);
 // Buttons
 let startPauseTimerBtnColor = "grey";
@@ -33,8 +32,6 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.action === "MAIN_GET_TIME_DATA") {
         sendResponse({
             mainSeconds: timeToSeconds(maintime),
-            bonusSeconds: timeToSeconds(bonustime),
-            
             timerSeconds: timeToSeconds(timer.time),
             timerState: timer.state,
             
@@ -57,7 +54,6 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         
         // Convert received seconds to Time objects
         maintime.setTime(Classes.secondsToTime(payload.mainSeconds));
-        bonustime.setTime(Classes.secondsToTime(payload.bonusSeconds));
         timer.setTime(Classes.secondsToTime(payload.timerSeconds));
         timer.state = payload.timerState;
         
@@ -66,12 +62,11 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         stopTimerBtnColor = payload.stopTimerBtnColor;
         presetsColor = payload.presetButtonsColor;
         
-        console.log("Данные в фоне успешно синхронизированы!");
-        console.log("Account: ", maintime.toString(), ", bonus: ", bonustime.toString(), ", timer: ", timer.time.toString());
-        // Обязательно отвечаем попапу, что всё прошло хорошо
+        console.log("#1 Data is synchronized");
+        console.log("Account: ", maintime.toString(), ", timer: ", timer.time.toString());
+        
         sendResponse({ status: "success" });
     }
-
-    // Возвращаем true, если sendResponse будет вызван асинхронно (хорошая практика)
+    
     return true; 
 });

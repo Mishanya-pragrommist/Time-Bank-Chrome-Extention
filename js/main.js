@@ -5,7 +5,6 @@ import * as Classes from "./classes.js";
    ================================================================================================================= */
 const MAX_BONUS_SECONDS = 1200; // 20 minutes in seconds
 let maintime;
-let bonusTime;
 const timer = new Classes.Timer();
 
 /* =================================================================================================================
@@ -13,15 +12,12 @@ const timer = new Classes.Timer();
    ================================================================================================================= */
 // --- Main account ---
 const account = document.querySelector("[main-account]");
-const bonusAccount = document.querySelector("[bonus-account]");
-const addButton = document.querySelector("[add-button]");
 
 // --- Modal window for adding bonuses ---
 const modalWindow = document.querySelector("[modal-window]");
 
 const timeInputField = modalWindow.querySelector("[time-input]");
 const bonusInput = modalWindow.querySelector("[time-input]");
-const bonusDescField = modalWindow.querySelector("[bonus-desc]");
 const noteText = modalWindow.querySelector("[note-js]");
 
 const submitButtonWindow = modalWindow.querySelector("[submit-btn]");
@@ -45,7 +41,6 @@ function syncDataWithBackground() {
         action: "MAIN_UPDATE_TIME_DATA", // Command for background
         payload: {
             mainSeconds: maintime.toSeconds(),
-            bonusSeconds: bonusTime.toSeconds(),
             timerSeconds: timer.hasTime() ? timer.time.toSeconds() : 0,
             timerState: timer.state,
             
@@ -59,7 +54,7 @@ function syncDataWithBackground() {
     // Send data
     chrome.runtime.sendMessage(dataToSend, (response) => {
         if (chrome.runtime.lastError) {
-            console.warn("Фоновый скрипт спит или недоступен: ", chrome.runtime.lastError.message);
+            console.warn("Service worker is sleeping or killed: ", chrome.runtime.lastError.message);
             return;
         }
         
@@ -80,33 +75,24 @@ function changeButtonColor(btn, color) {
     btn.color = color;
 }
 
-// Close modal window and clear fields
-function closeModal() {
-    modalWindow.style.display = "none";
-    bonusDescField.value = '';
-    timeInputField.value = "00:00";
-    noteText.style.display = "none"; // Hide error message on close
-}
-
 
 /* ====================================
    4. INITIALIZATION
    ==================================== */
 
+// TODO: add synchronizing with service worker
 changeButtonColor(startPauseTimerBtn, "grey");
 changeButtonColor(stopTimerBtn, "grey");
 
 // Get data from background script
 chrome.runtime.sendMessage({ action: "MAIN_GET_TIME_DATA" }, (response) => {
     if (response) {
-        console.log("Данные из фона получены:", response);
+        console.log("2# Data from background is received: ", response);
         
         maintime = Classes.secondsToTime(response.mainSeconds);
         timer.time = Classes.secondsToTime(response.timerSeconds);
-        bonusTime = Classes.secondsToTime(response.bonusSeconds);
-        
+
         account.textContent = maintime.toString();
-        bonusAccount.textContent = bonusTime.toString();
         timerField.value = timer.time.toString();
         startPauseTimerBtn.textContent = response.startPauseTimerBtnText;
         
@@ -116,77 +102,8 @@ chrome.runtime.sendMessage({ action: "MAIN_GET_TIME_DATA" }, (response) => {
     }
 });
 
-/* ==================================================================================================================
-   5. EVENT LISTENERS: MODAL WINDOW
-   ================================================================================================================== */
-
-// Open window
-addButton.addEventListener("click", () => {
-    modalWindow.style.display = "flex";
-});
-
-// Input validation in modal window
-bonusInput.addEventListener("input", () => {
-    if (bonusInput.value === "") {
-        bonusInput.value = "00:00";
-        return;
-    }
-    
-    const numbers = bonusInput.value.split(":");
-    const minutes = Number.parseInt(numbers[0]) || 0;
-    const seconds = Number.parseInt(numbers[1]) || 0;
-    
-    if (minutes * 60 + seconds > MAX_BONUS_SECONDS) {
-        bonusInput.value = "20:00";
-    }
-});
-
-// Close on click outside the window
-modalWindow.addEventListener("click", (event) => {
-    if (event.target === modalWindow) closeModal();
-});
-
-// Cancel button
-cancelButtonWindow.addEventListener("click", closeModal);
-
-// Submit adding time
-submitButtonWindow.addEventListener("click", () => {
-    const timeInput = timeInputField.value.split(":");
-    const minutes = Number.parseInt(timeInput[0]) || 0;
-    const seconds = Number.parseInt(timeInput[1]) || 0;
-    // const bonusDesc = bonusDescField.value; // For localStorage in the future
-    // If entered no time, just close window
-    if (minutes === 0 && seconds === 0) {
-        closeModal();
-        return;
-    } 
-    // If user tries to add more than 20 minutes
-    if (minutes * 60 + seconds > MAX_BONUS_SECONDS) {
-        noteText.textContent = "Можно добавить не более 20 минут за раз";
-        noteText.style.display = "block";
-        return;
-    }
-    // If there is not enough bonuses
-    if (bonusTime.toSeconds() < seconds + minutes * 60) {
-        noteText.textContent = "Бонусов, увы, недостаточно";
-        noteText.style.display = "block";
-        return;
-    }
-    
-    // Update accounts
-    maintime.add(seconds, minutes);
-    account.textContent = maintime.toString();
-    
-    bonusTime.substract(seconds, minutes);
-    bonusAccount.textContent = bonusTime.toString();
-    
-    closeModal();
-    syncDataWithBackground();
-});
-
-
 /* ===================================
-   6. EVENT LISTENERS: TIMER
+   5. EVENT LISTENERS: TIMER
    =================================== */
 
 // Manual time input in timer
@@ -215,7 +132,7 @@ timerField.addEventListener("input", () => {
     }
     
     // Subtract new time
-    maintime.substract(seconds, minutes, hours);
+    maintime.subtract(seconds, minutes, hours);
     timer.set(seconds, minutes, hours);
     
     // Update UI
@@ -244,7 +161,7 @@ presetButtons.forEach(btn => {
         } 
         else {
             try {
-                maintime.substract(0, presetValue, 0); 
+                maintime.subtract(0, presetValue, 0);
                 timer.set(0, presetValue, 0);
             }
             catch (error) {
