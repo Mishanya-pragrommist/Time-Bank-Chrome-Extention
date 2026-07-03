@@ -1,77 +1,93 @@
-# Welcome to Time Bank!
-This is a Chrome extension intended to make controlling time on social media easier.
-In which exact way? Let me explain in details.
+<img src="images/icon%20128px.png" alt="Time Bank icon" style="display: flex; margin: auto;">
 
-## 1. What is Time Bank?
-The main working principle of Time Bank is that it converts your time into a currency. 
-Every day you receive some time for social media, and you can spend it the way you want.
+<h1 style="text-align: center;">Time Bank Chrome Extension</h1>
+
+![main page](for_readme/main_page.png)
+
+**Time Bank** is a Chrome extension intended to make controlling time on 
+social media easier.
+
+Every day you receive some amount of time 
+for social media, and you can spend it the way you want.
 For example, if you have 2 hours, you can spend 30 minutes in morning,
 then another 30m before dinner, and the rest while you're relaxing after work/studying/anything else.
-However, when time is over, the websites you set constraints to will be blocked without any mercy; 
-so you'll be forced either to wait until tomorrow or delete the extension (which is the way for losers).
-Therefor user is forced to reconsider their attitude towards time, 
-since it is a resource that tends to be easily spent and
-is not so easy to restore.
 
-## 2. How to work with it?
+When time is over, the websites you set constraints to will
+be blocked; then you'll be forced to wait until tomorrow 
+(or delete the extension, which is not helpful in long terms).
 
-### 2.1 Beginner's guide
-Before using Time Bank, lets setup it by following next steps.
-1. Open Settings (Настройки) page.
-2. Set the daily limit. It shows how much time you will receive every day.
-3. Go to page Black list (Черный список). Enter all websites you want to set
-time-constraints to.
+The main philosophy of the program:
+> Your time is your currency,
+and you should spend it wisely as it's not a recoverable resource.
 
-Now we're ready to work! Process flow is mainly like following:
+___
+
+## 2. Installation
+
+1) Download the extension from GitHub:
+    ```bash
+    git clone https://github.com/Mishanya-pragrommist/Time-Bank-Chrome-Extention.git
+    ```
+
+2) Go to Extensions management in your account: `chrome://extensions/`
+3) Press "Load unpacked extension" (Загрузить распакованное расширение).
+4) Choose the folder Time-Bank-Chrome-Extension which was downloaded in point 1).
+5) Activate it.
+
+Now we're ready to use it.
+
+## 3. How to use it?
+
+First of all, lets set it up by following these steps.
+
+1. Open Settings page (Настройки) (fig. 1).
+    ![Figure 1 Settings page](for_readme/settings.png)
+    <div style="text-align: center; margin-bottom: 1em;">Figure 1 - Settings page</div>
+
+2. Press "Update" ("Обновить") button and set the daily limit.
+It shows how much time you will receive every day.
+3. Go to page Black list (Черный список). Enter all websites 
+you want to set time-constraints to.
+    ![Figure 2 Black list page](for_readme/black_list.png)
+    <div style="text-align: center; margin-bottom: 1em;">Figure 2 - Black list page</div>
+
+Process flow mainly looks like that:
 - you enter time you want to spend on social medias in the timer;
-- then you press "Start" button and enjoy your time;
-- after the time is gone, you'll hear a sound, a popup will appear and the content on all websites from blacklist will be blocked. 
+- you press "Start" button and enjoy content;
+- after the time is gone, you'll hear a sound,
+a popup will appear and the content on all websites from blacklist
+will be blocked.
 
-Overall you can: a) repeat this cycle until you run out of time; b) switch to work mode;
-c) do other stuff that doesn't involve social medias (e.g. touch some grass).
-
-### 2.2 Functions of timer
-There are 4 preset buttons near the timer. They make it more comfortable to enter time quickly.
+(screen of how working extension works)
 
 While you're watching your content, you can pause and/or stop timer at any moment.
 
-Pausing timer means that your time is not wasting but websites are blocked. It's useful when you went for dinner in the middle of scrolling
-and don't want to lose time whilst eating.
+**Pausing timer** means that your time is not wasting but websites are blocked. 
+It's useful when you, for example, went for dinner in the middle
+of scrolling and don't want to lose time whilst eating.
 
-If timer is stopped, the rest of the time will be returned to account,
-and websites from blacklist will be blocked as well.
-Useful when you consciously decided to stop doomscrolling and maybe even be productive. 
+**Stopping timer** means that the rest of the time will be returned 
+to account, and websites from blacklist will be blocked as well.
+Useful when you consciously decided to stop doomscrolling 
+and maybe even be productive.
 
-### 2.3 Work mode
-In [[#2) How to work with it?|paragraph #2]] some work mode was mentioned, so it's good to talk about it. 
-Basically, this is a mode which allows you to use social medias 
-for work/studying purposes. While it's active, the time from your
-current account won't be subtracted.
+## 4. Features
 
-To activate work mode, go to Work mode page (Режим работы), 
-enter the amount of time (same principles as for main page), and
-the description of what you're going to do. After that press "Start". 
-The description must contain more than 20 symbols excluding punctation and special marks. 
+- Time account
+- Timer with presets
+- Blocking banned sites' content without ways to unblock it manually
+- Work mode, which allows to use banned sites without wasting your time
+- Statistics on user's spendings
+- 
 
-*DEVELOP NOTE: it would be nice if this also could block news feed + recommendations and allowed searching manually. 
-However, this looks more like an separate project (smth like YoutubeController).
-And also different social medias would require different blocking scripts.
-Currently, it's only user's responsibility not to use work mode for doom-scrolling;
-therefore, it's the most vulnerable place in the project. Sadly =(*
 
-## 3. Spendings journal
-On Spendings Journal page (Журнал трат) you can see all 
-your transactions: when you subtracted it, when you started/stopped timer,
-when you turned off the extension and so on.
-More details about what data is collected is in the paragraph #6.
-
-## 4. Data usage
+## 4. Data usage and privacy
 The Time Bank stores all your daily time usages in local storage, 
 along with events like "work mode launched for a certain number of minutes", 
-"extension disabled", "time spent on the website" and so on.
+"extension disabled", "timer was stopped" and so on.
 **Your personal data (such as entered passwords, email addresses, even) 
-is NOT stored here**, and no information is send to third-party servers, 
-as no Time Bank servers exists. Your privacy is safe )
+is NOT stored**, and no information is sent to third-party servers, 
+as no Time Bank servers exist.
 
 After deleting the extension, all this information will be
 deleted from local storage.
@@ -79,5 +95,63 @@ deleted from local storage.
 Also, currently, no registration and authorization is needed for normal work.
 In future, it might be implemented to synchronize the data between
 different devices.
+---
+
+## 5. Technologies used
+This extension is written with the standard web-development languages:
+- HTML to build popups;
+- CSS to stylize popups;
+- JavaScript to make all this stuff working.
+---
+
+## Architecture
+
+On figure (#) you can see what Time Bank consists of
+
+![Figure # Project structure](for_readme/project_structure.png)
+
+The Time Bank consists of following elements:
+1. HTML-pages (in 'html' folder).
+2. JS scripts for specific pages (main.js, settings.js, work mode.js).
+3. Content scripts which are inserted into pages to block 
+their content for amount of time ~~(insert them when they'll be present)~~.
+4. Background script which synchronizes all other scripts and 
+manages localStorage. This is the core of the program.
+5. File classes.js which contains main classes + some
+useful functions.  
+
+The file **classes.js** contains following stuff:
+* class Time created to handle time using seconds, minutes and hours;
+* class Timer which uses Time class;
+* custom Type which represents a type of event like "TIME_SPEND", "BLACK_LIST_EDIT" and so on;
+* class Event to represent one event in format like "03.02.2023 Time spending: user activated timer for 30 min";
+* function secondsToTime() to convert seconds into Time object.
 
 
+
+---
+## Roadmap
+
+1. 
+
+
+---
+# Some stuff to use later
+
+## 2.3 Work mode
+If you need to use
+Basically, this mode allows you to use social media
+for work/studying purposes. While it's active, the time from your
+current account won't be subtracted.
+
+To activate work mode, go to Work mode page (Режим работы),
+enter the amount of time (same as for main page), and
+the description of what you're going to do, then press "Start".
+The description must contain more than 40 symbols excluding punctation and special marks.
+
+*DEVELOP NOTE: it would be nice if this also could block news feed + recommendations and allowed searching manually.
+However, this looks more like an separate project (smth like YoutubeController).
+And also different social medias would require different blocking scripts.
+Currently, it's only user's responsibility not to use work mode for doom-scrolling;
+therefore, it's the most vulnerable place in the project. Sadly =(*
+---

@@ -135,25 +135,28 @@ export class Time {
 }
 
 //Type of events like "spent 30 minutes", 
-//"got 20 minutes bonus" etc
+//"turned off the extention" etc
 export const Type = Object.freeze({
-    SPEND: 1,
-    EARN: 2,
-    EVENT: 3
+    TIME_USE: "Траты времени",
+    WORK_USE: "Режим работы",
+    BLACK_LIST_EDIT: "Черный список",
+    LIMIT_EDIT: "Ежедневный лимит",
+
+
 });
 
-//Represents one action with time
-export class Transaction {
-    constructor(timestamp, type, description, time) {
+// TODO: implement this class including work mode descriptions saving
+//Represents one event like "03.07.2024 Режим работы: пользователь включил режим работы на 30 минут"
+export class Event {
+    constructor(timestamp, type, description) {
         if (timestamp instanceof Date) this.timestamp = timestamp;
         if (type === Type) this.type = type;
         this.description = description;
-        if (time !== undefined && time instanceof Time) this.amount = time;
     }
     
     // Format transaction for saving in time log
     toString() {
-        return `${this.timestamp} ${this.type} ${this.description}`;
+        return `${this.timestamp} ${this.type}: ${this.description}`;
     }
 }
 
@@ -172,8 +175,7 @@ export class Timer {
         this.time = new Time(hours, minutes, seconds);
         this.state = Timer.IDLE();
     }
-    
-    // Check if timer has time
+
     hasTime() { return this.time.toSeconds() > 0; }
     
     // Set seconds, minutes and hours separately
@@ -188,7 +190,7 @@ export class Timer {
         this.time.hours = time.hours;
     }
     
-    // Set time to 0
+    // Set time to 0 and state to IDLE
     reset() {
         this.time.reset();
         this.state = Timer.IDLE();
