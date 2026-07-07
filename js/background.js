@@ -8,7 +8,7 @@ import * as Classes from "./classes.js";
    Main.js
    =================================================================== */
 
-const maintime = new Classes.Time(2, 20, 0);
+const mainTime = new Classes.Time(2, 20, 0);
 const timer = new Classes.Timer(0, 0, 0);
 // Buttons
 let startPauseTimerBtnColor = "grey";
@@ -31,7 +31,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     // Send data to main.js
     if (request.action === "MAIN_GET_TIME_DATA") {
         sendResponse({
-            mainSeconds: timeToSeconds(maintime),
+            mainSeconds: timeToSeconds(mainTime),
             timerSeconds: timeToSeconds(timer.time),
             timerState: timer.state,
             
@@ -53,7 +53,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         const payload = request.payload;
         
         // Convert received seconds to Time objects
-        maintime.setTime(Classes.secondsToTime(payload.mainSeconds));
+        mainTime.setTime(Classes.secondsToTime(payload.mainSeconds));
         timer.setTime(Classes.secondsToTime(payload.timerSeconds));
         timer.state = payload.timerState;
         
@@ -63,7 +63,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         presetsColor = payload.presetButtonsColor;
         
         console.log("#1 Data is synchronized");
-        console.log("Account: ", maintime.toString(), ", timer: ", timer.time.toString());
+        console.log("Account: ", mainTime.toString(), ", timer: ", timer.time.toString());
         
         sendResponse({ status: "success" });
     }

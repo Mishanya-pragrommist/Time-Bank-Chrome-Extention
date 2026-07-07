@@ -1,6 +1,8 @@
-<img src="images/icon%20128px.png" alt="Time Bank icon" style="display: flex; margin: auto;">
+<div align="center">
+    <img src="images/icon%20128px.png" width="128" alt="Time Bank icon">
+</div>
 
-<h1 style="text-align: center;">Time Bank Chrome Extension</h1>
+<h1 align="center">Time Bank Chrome Extension</h1>
 
 ![main page](for_readme/main_page.png)
 
@@ -41,15 +43,22 @@ Now we're ready to use it.
 First of all, lets set it up by following these steps.
 
 1. Open Settings page (Настройки) (fig. 1).
-    ![Figure 1 Settings page](for_readme/settings.png)
-    <div style="text-align: center; margin-bottom: 1em;">Figure 1 - Settings page</div>
+
+    <details align="center">
+        <summary>Figure 1 - Settings page</summary>
+        <img src="for_readme/settings.png" alt="Settings page">
+    </details>
 
 2. Press "Update" ("Обновить") button and set the daily limit.
 It shows how much time you will receive every day.
 3. Go to page Black list (Черный список). Enter all websites 
-you want to set time-constraints to.
-    ![Figure 2 Black list page](for_readme/black_list.png)
-    <div style="text-align: center; margin-bottom: 1em;">Figure 2 - Black list page</div>
+you want to set time-constraints to (fig. 2).
+    
+    
+<details align="center">
+    <summary>Figure 2 - Black list page</summary>
+    <img src="for_readme/settings.png" alt="Settings page">
+</details>
 
 Process flow mainly looks like that:
 - you enter time you want to spend on social medias in the timer;
@@ -60,16 +69,18 @@ will be blocked.
 
 (screen of how working extension works)
 
-While you're watching your content, you can pause and/or stop timer at any moment.
+While you're watching your content, you can pause and/or
+stop timer at any moment.
 
-**Pausing timer** means that your time is not wasting but websites are blocked. 
-It's useful when you, for example, went for dinner in the middle
-of scrolling and don't want to lose time whilst eating.
+**Pausing timer** means that your time is not wasting but 
+websites are blocked. It's useful when you, for example,
+went for dinner in the middle of scrolling and don't want to
+lose time whilst eating.
 
-**Stopping timer** means that the rest of the time will be returned 
-to account, and websites from blacklist will be blocked as well.
-Useful when you consciously decided to stop doomscrolling 
-and maybe even be productive.
+**Stopping timer** means that the rest of the time will be
+returned to account, and websites from blacklist will be
+blocked as well. Useful when you consciously decided 
+to stop doomscrolling and maybe be productive.
 
 ## 4. Features
 
