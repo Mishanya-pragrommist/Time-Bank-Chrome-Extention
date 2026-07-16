@@ -126,7 +126,7 @@ timerField.addEventListener("input", () => {
     
     // Check balance
     if (maintime.toSeconds() < newInputSeconds) {
-        maintime.substractTime(timer.time);
+        maintime.subtractTime(timer.time);
         timerField.value = timer.time.toString(); 
         return;
     }

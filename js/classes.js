@@ -13,7 +13,7 @@ export class Time {
         this.hours = hours || 0;
     }
     
-    // Set time using Time object
+    // Set time using another Time object
     setTime(time) {
         this.seconds = time.seconds;
         this.minutes = time.minutes;
@@ -82,8 +82,8 @@ export class Time {
         if (hours !== undefined && hours > 0)  this.hours -= hours;
     }
     
-    // Substract time using Time object
-    substractTime(time) {
+    // Subtract time using Time object
+    subtractTime(time) {
         this.subtract(time.seconds, time.minutes, time.hours);
     }
      
@@ -131,32 +131,6 @@ export class Time {
         // Eg,  5 -> "05", 12 -> "12"
         const pad = (num) => String(num).padStart(2, '0');
         return `${pad(this.hours)}:${pad(this.minutes)}:${pad(this.seconds)}`;
-    }
-}
-
-//Type of events like "spent 30 minutes", 
-//"turned off the extention" etc
-export const Type = Object.freeze({
-    TIME_USE: "Траты времени",
-    WORK_USE: "Режим работы",
-    BLACK_LIST_EDIT: "Черный список",
-    LIMIT_EDIT: "Ежедневный лимит",
-
-
-});
-
-// TODO: implement this class including work mode descriptions saving
-//Represents one event like "03.07.2024 Режим работы: пользователь включил режим работы на 30 минут"
-export class Event {
-    constructor(timestamp, type, description) {
-        if (timestamp instanceof Date) this.timestamp = timestamp;
-        if (type === Type) this.type = type;
-        this.description = description;
-    }
-    
-    // Format transaction for saving in time log
-    toString() {
-        return `${this.timestamp} ${this.type}: ${this.description}`;
     }
 }
 
@@ -233,4 +207,32 @@ export function secondsToTime(seconds) {
     const minutes = Math.floor(seconds / 60);
     seconds %= 60;
     return new Time(hours, minutes, seconds);
+}
+
+
+// TODO: 1) implement 3 following classes
+
+// Current timer's and account state. Is saved in localStorage
+// each time it gets changed
+export class AccountState {
+    constructor(account, timer) {
+        this.account = account || new Time(0, 0, 0);
+        this.timer = timer || new Timer(); // ?
+
+    }
+}
+
+// Static data which won't be changed as often as AccountState data.
+// Contains limit, black list and settings period availability
+export class Settings {
+    constructor(limit, blackList, isPeriodAvailable) {
+        this.limit = limit;
+        this.blackList = blackList;
+        this.isPeriodAvailable = isPeriodAvailable;
+    }
+}
+
+// Contains time that user spent on each website from black list
+export class Statistics {
+
 }
