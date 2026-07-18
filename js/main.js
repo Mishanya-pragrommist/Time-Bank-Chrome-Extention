@@ -89,8 +89,8 @@ chrome.runtime.sendMessage({ action: "MAIN_GET_TIME_DATA" }, (response) => {
     if (response) {
         console.log("2# Data from background is received: ", response);
         
-        maintime = Classes.secondsToTime(response.mainSeconds);
-        timer.time = Classes.secondsToTime(response.timerSeconds);
+        maintime = Classes.Time.secondsToTime(response.mainSeconds);
+        timer.time = Classes.Time.secondsToTime(response.timerSeconds);
 
         account.textContent = maintime.toString();
         timerField.value = timer.time.toString();

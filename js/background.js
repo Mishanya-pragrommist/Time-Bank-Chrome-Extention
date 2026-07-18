@@ -8,6 +8,10 @@ import * as Classes from "./classes.js";
    Main.js
    =================================================================== */
 
+// TODO 1: wrap such data in AccountState class.
+// TODO 2: add Settings class to save and read black list and limit
+// TODO 3: add Statistics class
+
 const mainTime = new Classes.Time(2, 20, 0);
 const timer = new Classes.Timer(0, 0, 0);
 // Buttons
@@ -18,21 +22,17 @@ let presetsColor = "orange";
 
 console.log("Background script started!");
 
-// Convert Time object to seconds
-function timeToSeconds(time) {
-    return time.hours * 3600 +
-        time.minutes * 60 + 
-        time.seconds;
-}
-
 // Listen requests from main.js
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-    
+    // TODO: add handling localStorage (LS):
+    //  reading current account state and timer, settings; saving such data
+
     // Send data to main.js
     if (request.action === "MAIN_GET_TIME_DATA") {
+        // TODO: add reading from LS
         sendResponse({
-            mainSeconds: timeToSeconds(mainTime),
-            timerSeconds: timeToSeconds(timer.time),
+            mainSeconds: mainTime.toSeconds(),
+            timerSeconds: timer.time.toSeconds(),
             timerState: timer.state,
             
             startPauseTimerBtnColor: startPauseTimerBtnColor,
@@ -42,19 +42,19 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         });
     }
     
-    // If main.js requests to start timer
     if (request.action === "MAIN_START_TIMER") {
+        // TODO: add saving timer state
         timer.start();
         sendResponse({ status: "success" });
     }
     
-    // Synchronize data with main.js
+    // Get data from main.js and save it in background
     if (request.action === "MAIN_UPDATE_TIME_DATA") {
         const payload = request.payload;
         
         // Convert received seconds to Time objects
-        mainTime.setTime(Classes.secondsToTime(payload.mainSeconds));
-        timer.setTime(Classes.secondsToTime(payload.timerSeconds));
+        mainTime.setTime(Classes.Time.secondsToTime(payload.mainSeconds));
+        timer.setTime(Classes.Time.secondsToTime(payload.timerSeconds));
         timer.state = payload.timerState;
         
         startPauseTimerBtnColor = payload.startPauseTimerBtnColor;
