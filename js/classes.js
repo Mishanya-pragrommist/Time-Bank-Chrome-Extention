@@ -125,7 +125,16 @@ export class Time {
     toSeconds() {
         return this.seconds + this.minutes * 60 + this.hours * 3600;
     }
-    
+
+    // Convert seconds to Time object
+    static secondsToTime(seconds) {
+        const hours = Math.floor(seconds / 3600);
+        seconds %= 3600;
+        const minutes = Math.floor(seconds / 60);
+        seconds %= 60;
+        return new Time(hours, minutes, seconds);
+    }
+
     // Format time in "hh:mm:ss" format
     toString() {
         // Eg,  5 -> "05", 12 -> "12"
@@ -200,39 +209,62 @@ export class Timer {
     }
 }
 
-// Convert seconds to Time object
-export function secondsToTime(seconds) {
-    const hours = Math.floor(seconds / 3600);
-    seconds %= 3600;
-    const minutes = Math.floor(seconds / 60);
-    seconds %= 60;
-    return new Time(hours, minutes, seconds);
-}
 
 
 // TODO: 1) implement 3 following classes
 
-// Current timer's and account state. Is saved in localStorage
-// each time it gets changed
+// Current timer's and account state.
+// Is saved in localStorage every time it gets changed
 export class AccountState {
-    constructor(account, timer) {
+    // TODO: reading from localStorage
+    constructor(account, timer, workModeTimer, isPeriodAvailable) {
         this.account = account || new Time(0, 0, 0);
-        this.timer = timer || new Timer(); // ?
-
+        this.timer = timer || new Timer();
+        this.workModeTimer = workModeTimer || new Timer();
+        this.isPeriodAvailable = isPeriodAvailable || true;
     }
 }
 
 // Static data which won't be changed as often as AccountState data.
-// Contains limit, black list and settings period availability
+// Contains limit, black list and setting period. <br>
+// Note: user is not allowed to change settings period data like its terms
 export class Settings {
+    // TODO: reading from localStorage
     constructor(limit, blackList, isPeriodAvailable) {
+        //this.limit = chrome.localStorage.getItem("settings").limit;
         this.limit = limit;
         this.blackList = blackList;
         this.isPeriodAvailable = isPeriodAvailable;
     }
+
 }
 
 // Contains time that user spent on each website from black list
 export class Statistics {
+    // TODO: reading from localStorage for initializing
+    // <br>
+    // Dictionary is used to save data in that format:<br>
+    // <Website link>: <time spent there>.<br>
+    // Only sites from black list must be saved here
+    dict = new Map();
+    constructor(dict) {
+        this.dict = dict;
+    }
+
+    // Add new website and time spent there.
+    // If site with such link is already there, add time
+    add(link, time) {
+        if (this.dict.has(link)) {
+            this.dict.get(link).time.addTime(time);
+            return;
+        }
+        this.dict.add(link, time);
+    }
+
+    remove(link) {
+        this.dict.delete(link);
+    }
+
 
 }
+
